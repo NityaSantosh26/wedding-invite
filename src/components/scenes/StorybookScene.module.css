@@ -1,0 +1,150 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--paper);
+}
+
+.shots {
+  position: absolute;
+  inset: 0;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.kb {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 65%),
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 70%, #8a3b52), var(--bg));
+}
+
+/* Warm cinematic grade, edge vignette and a bottom scrim that keeps names legible over any photograph. */
+.grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 45%, transparent) 38%, transparent 62%),
+    radial-gradient(ellipse at center, transparent 55%, color-mix(in srgb, var(--bg) 50%, transparent) 100%),
+    linear-gradient(color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, #8a1a2c 14%, transparent));
+}
+
+.light {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 70%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent, rgb(255 236 200 / 0.55), transparent);
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 1.5rem calc(8rem + env(safe-area-inset-bottom));
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.names {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 12vw, 3.75rem);
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.55);
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: 0.75rem auto 0;
+  max-width: 28ch;
+  font-style: italic;
+  font-size: 1.125rem;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+}
+
+.introWash,
+.exitWash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.introWash {
+  background: var(--paper);
+}
+
+.exitWash {
+  background: var(--bg);
+  opacity: 0;
+}
+
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.control {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--paper);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.control:hover,
+.control:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Reduced motion: opacity-only fades, no movement. */
+.staticShot,
+.staticCaption {
+  opacity: 1;
+  visibility: visible;
+  animation: fadeIn 0.8s ease-out both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

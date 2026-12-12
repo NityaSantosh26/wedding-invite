@@ -1,0 +1,49 @@
+.field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * 1.35);
+  border-radius: 70% 0 70% 0;
+  opacity: 0;
+  animation: fall var(--d) linear var(--delay) infinite;
+}
+
+.rose {
+  background: linear-gradient(135deg, #f4b8c8, #e86a8a);
+}
+
+.marigold {
+  background: linear-gradient(135deg, #ffd27a, #f5a623);
+}
+
+.cream {
+  background: linear-gradient(135deg, #fff8ea, #f2dfc0);
+}
+
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate3d(var(--sway), 112vh, 0) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    display: none;
+  }
+}

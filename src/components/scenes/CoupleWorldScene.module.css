@@ -1,0 +1,65 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--paper);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas canvas {
+  display: block;
+}
+
+.wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, #fff3d2, var(--accent));
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--paper);
+  background: var(--bg);
+}
+
+.badge,
+.perf {
+  position: absolute;
+  z-index: 3;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.badge {
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: 0.75rem;
+}
+
+.perf {
+  bottom: 5.25rem;
+  left: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf:empty {
+  display: none;
+}

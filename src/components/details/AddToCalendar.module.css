@@ -1,0 +1,32 @@
+.calendar {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  opacity: 0.75;
+}
+
+.other {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  font-size: 0.875rem;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.other:hover,
+.other:focus-visible {
+  color: var(--accent);
+}

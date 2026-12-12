@@ -1,0 +1,29 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  margin-top: 0.25rem;
+}
+
+.copy {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.copy:hover,
+.copy:focus-visible {
+  color: var(--accent);
+}
+
+.status {
+  min-height: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--accent);
+}

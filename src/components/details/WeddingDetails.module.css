@@ -1,0 +1,65 @@
+.details {
+  display: grid;
+  gap: 1.25rem;
+  text-align: center;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.names {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.message {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.list {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.list dt {
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.list dd {
+  margin: 0.2rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mapsLink {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mapsLink:hover,
+.mapsLink:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.actions {
+  display: grid;
+  justify-items: center;
+}

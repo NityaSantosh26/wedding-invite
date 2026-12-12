@@ -1,0 +1,103 @@
+.root {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 28%, #5a1d33 0%, #3a1224 45%, var(--bg) 100%);
+}
+
+.spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 45%, rgb(255 214 130 / 0.3), transparent 70%);
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.toran {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(1.25rem, 5vw, 2.5rem);
+  opacity: 0.9;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 36rem;
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(2.5rem, 12vw, 4rem) 1.5rem 2rem;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 14rem 14rem 1.25rem 1.25rem;
+  box-shadow: 0 0 3rem rgb(255 200 110 / 0.15);
+}
+
+.lamps {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.75rem, 6vw, 2rem);
+}
+
+.lamp {
+  width: 3rem;
+  height: auto;
+  overflow: visible;
+}
+
+.motif {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+}
+
+.entryWash {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, #fff3d2, var(--accent));
+}
+
+.entryPetals {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+}

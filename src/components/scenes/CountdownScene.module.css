@@ -1,0 +1,58 @@
+.root {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 45%, #7a4a1f 0%, #4a1a2b 45%, var(--bg) 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  max-width: 32rem;
+  width: 100%;
+}
+
+.names {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.6;
+  font-size: 1.125rem;
+}
+
+.secondary {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  font: inherit;
+  color: var(--paper);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.secondary:hover,
+.secondary:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+}

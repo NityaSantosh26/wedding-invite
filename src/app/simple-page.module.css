@@ -1,0 +1,24 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 8vw, 3rem);
+  color: var(--accent);
+}
+
+.text {
+  margin: 0;
+  max-width: 28rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
