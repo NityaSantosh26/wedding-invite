@@ -39,12 +39,22 @@ function Stage({ wedding, onFallback }: { wedding: WeddingConfig; onFallback: ()
   );
 
   const { brideName, groomName } = wedding.couple;
+  const brideShortName = wedding.couple.brideShortName ?? brideName.split(' ')[0];
+  const groomShortName = wedding.couple.groomShortName ?? groomName.split(' ')[0];
 
   return (
     <SceneFrame title="Their world" hideTitle variant="fullscreen">
       <div ref={rootRef} className={styles.stage}>
         <div className={styles.canvas} aria-hidden="true">
-          <ThreeCanvas world={world} quality={quality} showStats={showStats} onContextLost={onFallback} onSlow={handleSlow} />
+          <ThreeCanvas
+            world={world}
+            quality={quality}
+            showStats={showStats}
+            brideLabel={brideShortName}
+            groomLabel={groomShortName}
+            onContextLost={onFallback}
+            onSlow={handleSlow}
+          />
         </div>
         <p className="visually-hidden">
           An animated garden scene: {brideName} and {groomName} walk toward each other, meet and join hands

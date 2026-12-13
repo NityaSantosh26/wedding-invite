@@ -2,13 +2,13 @@
 
 import { createContext, useCallback, useContext, useMemo, useReducer, useSyncExternalStore, type ReactNode } from 'react';
 
-export const SCENE_ORDER = ['loading', 'envelope', 'storybook', 'couple-world', 'mandapam', 'countdown'] as const;
+export const SCENE_ORDER = ['loading', 'curtain', 'storybook', 'couple-world', 'mandapam', 'countdown'] as const;
 
 export type SceneId = (typeof SCENE_ORDER)[number];
 
 /** Scene that holds the wedding details; target of "skip to details". */
 export const DETAILS_SCENE: SceneId = 'mandapam';
-const FIRST_SCENE: SceneId = 'envelope';
+const FIRST_SCENE: SceneId = 'curtain';
 
 interface ControllerState {
   scene: SceneId;

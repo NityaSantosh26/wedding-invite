@@ -1,7 +1,7 @@
 import type { WeddingConfig } from '@/lib/wedding-schema';
 
 /** Short synthesised cues, so no sound files are needed for effects. */
-export type SoundEffect = 'seal' | 'paper' | 'chime' | 'sparkle';
+export type SoundEffect = 'curtain' | 'paper' | 'chime' | 'sparkle';
 
 export interface AudioOptions {
   musicUrl?: string;
@@ -57,9 +57,10 @@ function noise(ctx: AudioContext, start: number, duration: number, peak: number,
 }
 
 const SYNTHS: Record<SoundEffect, (ctx: AudioContext, t: number) => void> = {
-  seal: (ctx, t) => {
-    noise(ctx, t, 0.06, 0.25, 1800);
-    tone(ctx, t, 150, 0.18, 0.25);
+  // Heavy silk being drawn: a low, slow rustle.
+  curtain: (ctx, t) => {
+    noise(ctx, t, 1.6, 0.14, 650);
+    noise(ctx, t + 0.4, 1.4, 0.09, 1400);
   },
   paper: (ctx, t) => {
     noise(ctx, t, 0.35, 0.18, 3000);

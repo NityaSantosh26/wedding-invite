@@ -1,7 +1,7 @@
 # A Little Click of Love - wedding invitation
 
 Interactive, mobile-first wedding invitation built with Next.js (static export), GSAP and three.js.
-Scenes: envelope, storybook, couple's world (3D), mandapam details, countdown.
+Scenes: Telugu wedding curtain (తెర), storybook, couple's world (3D), mandapam details, countdown.
 
 ## Commands
 

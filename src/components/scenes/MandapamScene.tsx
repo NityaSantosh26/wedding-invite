@@ -1,7 +1,7 @@
 'use client';
 
-import { buildMandapamEntry } from '@/components/animations/detailsTimelines';
 import { useGSAP } from '@/components/animations/animationHelpers';
+import { buildMandapamEntry } from '@/components/animations/detailsTimelines';
 import { AddToCalendar } from '@/components/details/AddToCalendar';
 import { CopyAddress } from '@/components/details/CopyAddress';
 import { WeddingDetails } from '@/components/details/WeddingDetails';
@@ -59,7 +59,7 @@ export function MandapamScene({ wedding }: { wedding: WeddingConfig }) {
           </div>
           <WeddingDetails
             wedding={wedding}
-            addressAction={<CopyAddress text={`${wedding.event.venueName}, ${wedding.event.address}`} />}
+            addressAction={({ venueName, address }) => <CopyAddress text={`${venueName}, ${address}`} />}
             actions={<AddToCalendar wedding={wedding} />}
           />
           <div className="button-row" data-reveal>

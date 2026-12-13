@@ -5,7 +5,7 @@ import { isAudioAvailable } from '@/components/audio/audioEngine';
 import { WeddingDetails } from '@/components/details/WeddingDetails';
 import { CountdownScene } from '@/components/scenes/CountdownScene';
 import { CoupleWorldScene } from '@/components/scenes/CoupleWorldScene';
-import { EnvelopeScene } from '@/components/scenes/EnvelopeScene';
+import { CurtainScene } from '@/components/scenes/CurtainScene';
 import { MandapamScene } from '@/components/scenes/MandapamScene';
 import { StorybookScene } from '@/components/scenes/StorybookScene';
 import type { WeddingConfig } from '@/lib/wedding-schema';
@@ -32,8 +32,8 @@ function ActiveScene({ wedding }: { wedding: WeddingConfig }) {
   switch (scene) {
     case 'loading':
       return <LoadingState wedding={wedding} />;
-    case 'envelope':
-      return <EnvelopeScene wedding={wedding} />;
+    case 'curtain':
+      return <CurtainScene wedding={wedding} />;
     case 'storybook':
       return <StorybookScene wedding={wedding} />;
     case 'couple-world':

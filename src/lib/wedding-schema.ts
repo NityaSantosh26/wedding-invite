@@ -8,11 +8,23 @@ const photoSchema = z.object({
 
 const httpsUrl = z.url().refine((value) => value.startsWith('https://'), 'Must be an https URL');
 
+/** A secondary ceremony shown in the details (for example a pre-wedding function). Not used for the countdown or calendar. */
+const secondaryEventSchema = z.object({
+  label: z.string().min(1),
+  displayDate: z.string().min(1),
+  displayTime: z.string().min(1),
+  venueName: z.string().min(1),
+  address: z.string().min(1),
+});
+
 export const weddingConfigSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase-kebab-case'),
   couple: z.object({
     brideName: z.string().min(1),
     groomName: z.string().min(1),
+    /** Shorter names shown under the characters in the animation. Default to the first word of the full name. */
+    brideShortName: z.string().min(1).optional(),
+    groomShortName: z.string().min(1).optional(),
     bridePhotos: z.array(photoSchema),
     groomPhotos: z.array(photoSchema),
     couplePhotos: z.array(photoSchema),
@@ -25,9 +37,16 @@ export const weddingConfigSchema = z.object({
     timeZone: z.string().min(1),
     displayDate: z.string().min(1),
     displayTime: z.string().min(1).optional(),
+    /** Heading for the main ceremony. Defaults to "Muhurtham". */
+    label: z.string().min(1).optional(),
+    /** Extra line under the time, e.g. the nakshatram and lagnam. */
+    displayNote: z.string().min(1).optional(),
     venueName: z.string().min(1),
     address: z.string().min(1),
-    mapsUrl: httpsUrl,
+    /** Omit when the client does not want to publish a map location. */
+    mapsUrl: httpsUrl.optional(),
+    /** Functions that take place before the main ceremony, in display order. */
+    earlierEvents: z.array(secondaryEventSchema).optional(),
   }),
   invitation: z.object({
     title: z.string().min(1),

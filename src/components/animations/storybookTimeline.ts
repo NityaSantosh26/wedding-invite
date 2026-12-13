@@ -51,7 +51,7 @@ export function buildStoryTimeline(t: StoryTargets, onComplete: () => void) {
   const { photoSeconds: P, dissolve: D, nameDelay, charStagger, captionOut } = STORY_TIMING;
   const tl = gsap.timeline({ defaults: { ease: 'none' }, onComplete });
 
-  // The paper from the envelope scene lifts away to reveal the first photograph.
+  // The cream wash that closes the curtain scene lifts away to reveal the first photograph.
   tl.fromTo(t.introWash, { opacity: 1 }, { opacity: 0, duration: STORY_TIMING.introWash, ease: 'power2.inOut' }, 0);
 
   const segmentStart = new Map<StorySegmentId, number>();

@@ -16,7 +16,7 @@ import { BOW_RAD, type ActorFrame, type CoupleFrame, type HandTarget } from './c
  */
 
 /** Drives the visible "Temporary placeholder characters" label. Set to false once real models replace these. */
-export const IS_PLACEHOLDER_ART = true;
+export const IS_PLACEHOLDER_ART = false;
 
 export type CharacterRole = 'bride' | 'groom';
 

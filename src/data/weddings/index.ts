@@ -1,9 +1,9 @@
 import { parseWeddingConfig, type WeddingConfig } from '@/lib/wedding-schema';
-import { exampleWedding } from './example-wedding';
+import { keerthiAjayWedding } from './keerthi-ajay-wedding';
 
 // Register new invitations here. Configs are validated when this module is
 // loaded, so an invalid config fails `next build` rather than shipping.
-const weddings: WeddingConfig[] = [exampleWedding].map(parseWeddingConfig);
+const weddings: WeddingConfig[] = [keerthiAjayWedding].map(parseWeddingConfig);
 
 export function getAllWeddings(): WeddingConfig[] {
   return weddings;

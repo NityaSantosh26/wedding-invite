@@ -49,7 +49,7 @@ function eventLocation(config: WeddingConfig): string {
 }
 
 function eventDescription(config: WeddingConfig): string {
-  const parts = [config.calendar.description, `Directions: ${config.event.mapsUrl}`].filter(Boolean);
+  const parts = [config.calendar.description, config.event.displayNote].filter(Boolean);
   return parts.join('\n\n');
 }
 
@@ -111,7 +111,6 @@ export function buildIcs(config: WeddingConfig, now: Date = new Date()): string 
     `SUMMARY:${escapeText(eventTitle(config))}`,
     `LOCATION:${escapeText(eventLocation(config))}`,
     `DESCRIPTION:${escapeText(eventDescription(config))}`,
-    `URL:${config.event.mapsUrl}`,
     'STATUS:CONFIRMED'
   );
   const reminder = config.calendar.reminderMinutesBefore;

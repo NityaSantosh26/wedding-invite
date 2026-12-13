@@ -18,7 +18,7 @@ export function LoadingState({ wedding }: { wedding: WeddingConfig }) {
     const fonts = document.fonts?.ready ?? Promise.resolve();
 
     Promise.race([fonts, timeout]).then(() => {
-      if (!cancelled) goTo('envelope');
+      if (!cancelled) goTo('curtain');
     });
 
     return () => {

@@ -6,6 +6,7 @@ import { MathUtils, PerspectiveCamera } from 'three';
 import { createCoupleFrame, solveCouple, type CoupleFrame } from './coupleSolver';
 import { GardenEnvironment } from './GardenEnvironment';
 import { GarlandProp } from './GarlandProp';
+import { NameTag } from './NameTag';
 import { PetalParticles } from './PetalParticles';
 import { PlaceholderCharacter } from './PlaceholderCharacter';
 import { QUALITY_SETTINGS, type Quality } from './quality';
@@ -31,7 +32,7 @@ function CameraRig({ world }: { world: RefObject<WorldState> }) {
 const BRIDE_GARLAND_PALETTE = ['#f5a623', '#ff8c1a', '#fff3d6'];
 const GROOM_GARLAND_PALETTE = ['#e86a8a', '#f5a623', '#f9d6de'];
 
-function CoupleActors({ world }: { world: RefObject<WorldState> }) {
+function CoupleActors({ world, brideLabel, groomLabel }: { world: RefObject<WorldState>; brideLabel: string; groomLabel: string }) {
   const frame = useRef<CoupleFrame>(createCoupleFrame());
 
   // Runs before the characters' own frame callbacks (lower priority value runs first).
@@ -41,6 +42,8 @@ function CoupleActors({ world }: { world: RefObject<WorldState> }) {
     <>
       <PlaceholderCharacter role="bride" frame={frame} />
       <PlaceholderCharacter role="groom" frame={frame} />
+      <NameTag role="bride" text={brideLabel} frame={frame} />
+      <NameTag role="groom" text={groomLabel} frame={frame} />
       <GarlandProp frame={frame} which="brideGarland" palette={BRIDE_GARLAND_PALETTE} />
       <GarlandProp frame={frame} which="groomGarland" palette={GROOM_GARLAND_PALETTE} />
     </>
@@ -105,13 +108,16 @@ export interface ThreeCanvasProps {
   world: RefObject<WorldState>;
   quality: Quality;
   showStats: boolean;
+  /** Names shown under the bride and groom. */
+  brideLabel: string;
+  groomLabel: string;
   /** Called if the WebGL context is lost so the scene can fall back to its static view. */
   onContextLost: () => void;
   /** Called when the frame rate stays too low; the caller may lower quality or fall back to the static view. */
   onSlow: () => void;
 }
 
-export function ThreeCanvas({ world, quality, showStats, onContextLost, onSlow }: ThreeCanvasProps) {
+export function ThreeCanvas({ world, quality, showStats, brideLabel, groomLabel, onContextLost, onSlow }: ThreeCanvasProps) {
   return (
     <Canvas
       dpr={[1, QUALITY_SETTINGS[quality].maxDpr]}
@@ -128,7 +134,7 @@ export function ThreeCanvas({ world, quality, showStats, onContextLost, onSlow }
     >
       <CameraRig world={world} />
       <GardenEnvironment world={world} quality={quality} />
-      <CoupleActors world={world} />
+      <CoupleActors world={world} brideLabel={brideLabel} groomLabel={groomLabel} />
       <PetalParticles world={world} quality={quality} />
       {showStats ? <PerfStats /> : <PerformanceGuard key={quality} onSlow={onSlow} />}
     </Canvas>

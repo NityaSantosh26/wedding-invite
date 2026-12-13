@@ -1,0 +1,515 @@
+.stage {
+  --silk: #7a1226;
+  --gold-light: #f4d77a;
+  --gold-band: linear-gradient(90deg, #7a5a12, #f4d77a 35%, #b8861b 65%, #6d4d0f);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(120% 80% at 50% 30%, #3b0c18 0%, #1a050c 75%);
+}
+
+/* The mandapam entrance. On wide screens it stays a portrait doorway rather than stretching. */
+.doorway {
+  position: relative;
+  height: 100%;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  box-shadow: 0 0 6rem rgb(0 0 0 / 0.6);
+  animation: fadeIn 0.9s ease-out both;
+}
+
+/* The lit hall behind the curtains. */
+.opening {
+  position: absolute;
+  z-index: 0;
+  inset: 0 7%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1e0509, #3a0d14 60%, #220709);
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgb(255 200 110 / 0.5), rgb(255 160 60 / 0.14) 45%, transparent 72%),
+    radial-gradient(ellipse at 50% 100%, rgb(255 170 70 / 0.25), transparent 60%);
+}
+
+/* Greeting and names, behind the silk. */
+.reveal {
+  position: absolute;
+  z-index: 1;
+  inset: 0 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 7rem 0.75rem 5rem;
+  text-align: center;
+  color: #fbf3e4;
+}
+
+.revealItem {
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.greeting {
+  /* Android and iOS each have a Telugu face; the web font keeps shaping identical where it loads. */
+  font-family: var(--font-telugu), 'Noto Serif Telugu', 'Noto Sans Telugu', 'Telugu Sangam MN', 'Nirmala UI', Gautami, serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 13vw, 4.2rem);
+  line-height: 1.6;
+  color: var(--gold-light);
+  text-shadow: 0 0 1.5rem rgb(255 190 80 / 0.55);
+}
+
+.divider {
+  width: 9rem;
+  height: 1rem;
+  color: var(--gold-light);
+}
+
+.subtitle {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 4.6vw, 1.3rem);
+  letter-spacing: 0.04em;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 0.7rem;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(1.9rem, 9vw, 2.9rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.heart {
+  display: inline-grid;
+  color: #e8667f;
+  width: 0.7em;
+  height: 0.7em;
+}
+
+.heart svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Silk panels */
+.curtains {
+  position: absolute;
+  z-index: 2;
+  inset: 0 7%;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.6%;
+  overflow: hidden;
+  will-change: transform;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.5), transparent 16%, transparent 72%, rgb(0 0 0 / 0.4)),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.36) 0, rgb(0 0 0 / 0.36) 1.6%, rgb(255 200 170 / 0.1) 5%, transparent 9%, rgb(0 0 0 / 0.2) 14%, transparent 16%),
+    repeating-linear-gradient(90deg, transparent 0, rgb(255 210 180 / 0.07) 6%, rgb(0 0 0 / 0.24) 12%, transparent 19%, transparent 23%),
+    linear-gradient(90deg, color-mix(in srgb, var(--silk) 70%, black), color-mix(in srgb, var(--silk) 100%, white 8%) 45%, color-mix(in srgb, var(--silk) 78%, black));
+}
+
+.panel[data-side='left'] {
+  left: 0;
+  transform-origin: 0 50%;
+}
+
+.panel[data-side='right'] {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+/* Soft shadow at the leading edge gives the cloth thickness. */
+.panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14%;
+  pointer-events: none;
+}
+
+.panel[data-side='left']::after {
+  right: 0;
+  background: linear-gradient(270deg, rgb(0 0 0 / 0.5), transparent);
+}
+
+.panel[data-side='right']::after {
+  left: 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.5), transparent);
+}
+
+.buti {
+  position: absolute;
+  inset: 0;
+}
+
+.edgeBand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.1rem;
+  background: var(--gold-band);
+}
+
+.panel[data-side='left'] .edgeBand {
+  right: 0;
+}
+
+.panel[data-side='right'] .edgeBand {
+  left: 0;
+}
+
+.hem {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.6rem;
+  background: linear-gradient(180deg, #f4d77a, #b8861b 55%, #7a5a12);
+  box-shadow: 0 -3px 6px rgb(0 0 0 / 0.35);
+}
+
+.edgeBand svg,
+.hem svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 225 170 / 0.16) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: sheen 8s ease-in-out infinite;
+}
+
+.panel[data-side='right'] .sheen {
+  animation-delay: -4s;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.1));
+}
+
+/* Mandapam frame */
+.pillar {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 7%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 6.2rem, rgb(230 193 90 / 0.9) 6.2rem 6.45rem, transparent 6.45rem 6.9rem),
+    linear-gradient(90deg, #1d0707, #5a2412 35%, #7a3a1a 50%, #4b1c0e 70%, #1d0707);
+  box-shadow: inset 0 0 0 1px rgb(230 193 90 / 0.35);
+}
+
+.pillarLeft {
+  left: 0;
+}
+
+.pillarRight {
+  right: 0;
+}
+
+.toranam {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.45));
+}
+
+.strand {
+  position: absolute;
+  z-index: 4;
+  top: 9%;
+  height: 52%;
+  width: auto;
+  aspect-ratio: 28 / 420;
+  pointer-events: none;
+}
+
+.strandLeft {
+  left: 3.5%;
+}
+
+.strandRight {
+  right: 3.5%;
+}
+
+.lamp {
+  position: absolute;
+  z-index: 4;
+  bottom: 1%;
+  height: clamp(11rem, 34%, 17rem);
+  aspect-ratio: 64 / 170;
+  pointer-events: none;
+}
+
+.lampLeft {
+  left: 1.5%;
+}
+
+.lampRight {
+  right: 1.5%;
+}
+
+.lampArt {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.5));
+}
+
+.lampGlow {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 320%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 190 90 / 0.5), rgb(255 150 50 / 0.16) 35%, transparent 65%);
+  animation: glowPulse 2.4s ease-in-out infinite alternate;
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.3s ease-in-out infinite alternate;
+}
+
+/* Invitation to tap */
+.prompt {
+  position: absolute;
+  z-index: 5;
+  inset: 0 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem 1rem 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.promptText {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 6.4vw, 2rem);
+  line-height: 1.25;
+  color: #ffe9b0;
+  text-shadow:
+    0 2px 10px rgb(0 0 0 / 0.75),
+    0 0 18px rgb(255 190 80 / 0.35);
+}
+
+.promptHint {
+  position: relative;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f6dfa0;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
+  animation: hintPulse 2.2s ease-in-out infinite;
+}
+
+.tapTarget {
+  position: absolute;
+  z-index: 6;
+  inset: 0 7%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tapTarget:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -6px;
+}
+
+.action {
+  position: absolute;
+  z-index: 9;
+  left: 50%;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--paper);
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.action:hover,
+.action:focus-visible {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Petals: transform and opacity only, driven by GSAP. */
+.petals {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: calc(var(--size) * 1.45);
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.jasmine {
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 40% 30%, #ffffff, #f5ead0 70%, #e9d8ae);
+}
+
+.marigold {
+  border-radius: 70% 0 70% 0;
+  background: linear-gradient(135deg, #ffd24a, #f58a07 70%, #d9480f);
+}
+
+.wash {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Reduced motion: curtains already drawn, greeting and names shown, no loops or petals. */
+.stage[data-static] .panel {
+  transform: scaleX(0.14);
+}
+
+.stage[data-static] .glow {
+  opacity: 1;
+}
+
+.stage[data-static] .shade {
+  opacity: 1;
+}
+
+.stage[data-static] .revealItem {
+  opacity: 1;
+  visibility: visible;
+}
+
+.stage[data-static] .prompt,
+.stage[data-static] .petals {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doorway,
+  .sheen,
+  .lampGlow,
+  .flame,
+  .promptHint {
+    animation: none;
+  }
+
+  .petals {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheen {
+  0%,
+  15% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1, 1) rotate(-1.5deg);
+  }
+  to {
+    transform: scale(0.94, 1.08) rotate(1.5deg);
+  }
+}
+
+@keyframes glowPulse {
+  from {
+    opacity: 0.75;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}

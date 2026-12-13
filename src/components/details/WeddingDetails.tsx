@@ -1,7 +1,15 @@
-import type { ReactNode } from 'react';
 import type { WeddingConfig } from '@/lib/wedding-schema';
-import { VenueLink } from './VenueLink';
+import type { ReactNode } from 'react';
 import styles from './WeddingDetails.module.css';
+
+interface EventBlock {
+  label: string;
+  displayDate: string;
+  displayTime?: string;
+  displayNote?: string;
+  venueName: string;
+  address: string;
+}
 
 /**
  * Plain presentation of the confirmed wedding details. Also used as the no-JavaScript fallback, so it must not
@@ -14,12 +22,24 @@ export function WeddingDetails({
   actions,
 }: {
   wedding: WeddingConfig;
-  /** Shown under the address (for example a copy button). */
-  addressAction?: ReactNode;
-  /** Shown after the directions link (for example Add to Calendar). */
+  /** Shown under each address (for example a copy button). */
+  addressAction?: (venue: { venueName: string; address: string }) => ReactNode;
+  /** Shown after the events (for example Add to Calendar). */
   actions?: ReactNode;
 }) {
   const { couple, event, invitation } = wedding;
+
+  const blocks: EventBlock[] = [
+    ...(event.earlierEvents ?? []),
+    {
+      label: event.label ?? 'Muhurtham',
+      displayDate: event.displayDate,
+      displayTime: event.displayTime,
+      displayNote: event.displayNote,
+      venueName: event.venueName,
+      address: event.address,
+    },
+  ];
 
   return (
     <div className={styles.details}>
@@ -31,30 +51,40 @@ export function WeddingDetails({
           {invitation.message}
         </p>
       ) : null}
-      <dl className={styles.list}>
-        <div data-reveal>
-          <dt>Date</dt>
-          <dd>{event.displayDate}</dd>
-        </div>
-        {event.displayTime ? (
-          <div data-reveal>
-            <dt>Muhurtham</dt>
-            <dd>{event.displayTime}</dd>
-          </div>
-        ) : null}
-        <div data-reveal>
-          <dt>Venue</dt>
-          <dd>{event.venueName}</dd>
-        </div>
-        <div data-reveal>
-          <dt>Address</dt>
-          <dd>{event.address}</dd>
-          {addressAction}
-        </div>
-      </dl>
-      <div className={styles.actions} data-reveal>
-        <VenueLink href={event.mapsUrl} />
-      </div>
+      {blocks.map((block) => (
+        <section key={block.label} className={styles.event} data-reveal>
+          <h4 className={styles.eventLabel}>{block.label}</h4>
+          <dl className={styles.list}>
+            <div>
+              <dt>Date</dt>
+              <dd>{block.displayDate}</dd>
+            </div>
+            {block.displayTime ? (
+              <div>
+                <dt>Time</dt>
+                <dd>
+                  {block.displayTime}
+                  {block.displayNote ? (
+                    <>
+                      <br />
+                      {block.displayNote}
+                    </>
+                  ) : null}
+                </dd>
+              </div>
+            ) : null}
+            <div>
+              <dt>Venue</dt>
+              <dd>{block.venueName}</dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{block.address}</dd>
+              {addressAction?.({ venueName: block.venueName, address: block.address })}
+            </div>
+          </dl>
+        </section>
+      ))}
       {actions ? <div data-reveal>{actions}</div> : null}
     </div>
   );

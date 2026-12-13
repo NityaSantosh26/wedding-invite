@@ -30,7 +30,10 @@ export const exampleWedding: WeddingConfig = {
     ogImage: '/assets/images/og-wedding-cover.png',
   },
   media: {
-    musicEnabled: false,
+    // Placeholder path: add a licensed or client-approved Nadaswaram and Thavil track here.
+    // A missing file is ignored; the invitation works silently without it.
+    musicUrl: '/assets/audio/nadaswaram-thavil.mp3',
+    musicEnabled: true,
   },
   calendar: {
     enabled: true,
