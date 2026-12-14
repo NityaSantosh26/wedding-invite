@@ -23,6 +23,7 @@ export const keerthiAjayWedding: WeddingConfig = {
     displayNote: 'Aswini Nakshatram · Karkataka Lagnam',
     venueName: "Groom's Residence",
     address: 'Pasarlapadu (V), Rentachintala (M), Palnadu (Dt)',
+    mapsUrl: 'https://maps.app.goo.gl/dNvC6uQEenbXV3dGA?g_st=iw',
     earlierEvents: [
       {
         label: 'Pradhanam & Lunch',
@@ -30,6 +31,7 @@ export const keerthiAjayWedding: WeddingConfig = {
         displayTime: '12:00 PM',
         venueName: 'Our Residence',
         address: 'Nehrunagar, 2nd Line, Macherla, Palnadu (Dt)',
+        mapsUrl: 'https://maps.app.goo.gl/mn4mkjcBXrjV8vXZ6?g_st=aw',
       },
     ],
   },

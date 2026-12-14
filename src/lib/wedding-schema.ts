@@ -15,6 +15,7 @@ const secondaryEventSchema = z.object({
   displayTime: z.string().min(1),
   venueName: z.string().min(1),
   address: z.string().min(1),
+  mapsUrl: httpsUrl.optional(),
 });
 
 export const weddingConfigSchema = z.object({

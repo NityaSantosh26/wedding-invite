@@ -3,7 +3,6 @@
 import { useGSAP } from '@/components/animations/animationHelpers';
 import { buildMandapamEntry } from '@/components/animations/detailsTimelines';
 import { AddToCalendar } from '@/components/details/AddToCalendar';
-import { CopyAddress } from '@/components/details/CopyAddress';
 import { WeddingDetails } from '@/components/details/WeddingDetails';
 import { useSceneController } from '@/components/experience/SceneController';
 import { DriftingPetals } from '@/components/ornaments/DriftingPetals';
@@ -57,11 +56,7 @@ export function MandapamScene({ wedding }: { wedding: WeddingConfig }) {
             <FloralMotif className={styles.motif} data-reveal />
             <BrassLamp className={styles.lamp} />
           </div>
-          <WeddingDetails
-            wedding={wedding}
-            addressAction={({ venueName, address }) => <CopyAddress text={`${venueName}, ${address}`} />}
-            actions={<AddToCalendar wedding={wedding} />}
-          />
+          <WeddingDetails wedding={wedding} actions={<AddToCalendar wedding={wedding} />} />
           <div className="button-row" data-reveal>
             <button type="button" className="button" onClick={next}>
               Continue

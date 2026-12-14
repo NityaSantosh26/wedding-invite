@@ -9,6 +9,7 @@ interface EventBlock {
   displayNote?: string;
   venueName: string;
   address: string;
+  mapsUrl?: string;
 }
 
 /**
@@ -18,12 +19,9 @@ interface EventBlock {
  */
 export function WeddingDetails({
   wedding,
-  addressAction,
   actions,
 }: {
   wedding: WeddingConfig;
-  /** Shown under each address (for example a copy button). */
-  addressAction?: (venue: { venueName: string; address: string }) => ReactNode;
   /** Shown after the events (for example Add to Calendar). */
   actions?: ReactNode;
 }) {
@@ -38,6 +36,7 @@ export function WeddingDetails({
       displayNote: event.displayNote,
       venueName: event.venueName,
       address: event.address,
+      mapsUrl: event.mapsUrl,
     },
   ];
 
@@ -80,7 +79,12 @@ export function WeddingDetails({
             <div>
               <dt>Address</dt>
               <dd>{block.address}</dd>
-              {addressAction?.({ venueName: block.venueName, address: block.address })}
+              {block.mapsUrl ? (
+                <a className={styles.mapsLink} href={block.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  Open in Maps
+                  <span className={styles.srOnly}> for {block.venueName} (opens in a new tab)</span>
+                </a>
+              ) : null}
             </div>
           </dl>
         </section>
